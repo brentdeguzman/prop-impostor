@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),{action}=require('./server');
+let now=1700000000000;Date.now=()=>now;
+const host=action('create',{}),guest=action('join',{code:host.code});
+const pose={x:0,y:1.65,z:0,a:0,p:0};
+const scene={theme:'Kitchen',room:{width:14,depth:14},objects:[{bad:true,type:'mug'},{bad:true,type:'mug'},{bad:true,type:'mug'},{bad:false,type:'mug'}],faces:[0,1,2,3].map((id)=>({id,x:id===0?0:id===1?2:id===2?-2:4,y:1.65,z:2,w:.3,h:.3,d:.3,color:'#ffffff'})),referenceViews:Array.from({length:4},()=>pose)};
+let s=action('start',{...host,count:3,duration:0,theme:'Kitchen',scene});let round=s.round;
+assert.equal(s.fartClue,null);action('move',{...host,round,pose});now+=90000;assert.equal(action('state',host).fartClue,null);action('move',{...guest,round,pose});now+=44999;assert.equal(action('state',host).fartClue,null);now++;s=action('state',host);assert.equal(s.fartClue.serial,1);assert.ok([0,1,2].includes(s.fartClue.id));assert.deepEqual(s.fartClue,action('state',guest).fartClue);
+let hit=action('shoot',{...host,round,pose});assert.equal(hit.feedback,'hit');now+=45000;s=action('state',guest);assert.equal(s.fartClue.serial,2);assert.ok([1,2].includes(s.fartClue.id));assert.deepEqual(s.fartClue,action('state',host).fartClue);
+hit=action('shoot',{...host,round,pose:{...pose,a:Math.PI/4}});assert.equal(hit.feedback,'hit');now+=45000;s=action('state',host);assert.equal(s.fartClue.id,2);assert.equal(s.fartClue.serial,3);
+assert.equal(action('shoot',{...guest,round,pose:{...pose,a:-Math.PI/4}}).phase,'won');now+=45000;assert.equal(action('state',host).fartClue.serial,3);
+s=action('start',{...host,count:3,duration:180,theme:'Kitchen',scene});round=s.round;assert.equal(s.fartClue,null);action('move',{...host,round,pose});action('move',{...guest,round,pose});now+=45000;assert.equal(action('state',host).fartClue.serial,1);now+=135000;s=action('state',host);assert.equal(s.phase,'lost');assert.equal(s.fartClue.serial,1);
+console.log('PASS: co-op 45-second timing, both ready, unlimited and timed rounds, shared event, no dead/innocent targets, final surviving target, no post-round clues, replay reset');

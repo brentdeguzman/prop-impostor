@@ -1,7 +1,30 @@
-PROP IMPOSTOR — v0.15 COOPERATIVE HUNT
+PROP IMPOSTOR v0.17.9 — IMMERSION EDITION
+
+Solo: extract ZIP, then open index.html. Co-op: run Start-Coop.bat on host and both players open the same server URL.
+New: 45 themed prop models (five per room), distinct furniture and room arrangements, variety-biased prop selection, supported surface placement, monotonic ADS smoothing. Existing timer, reference photos, music and custom MP3 effects retained.
+Verification: 18 generated rooms (5 and 10 impostors in each theme), target intersection and reference visibility, new prop/furniture presence, supported placement for newly generated props, simulated WebGL solo startup and capture; server, timer and fart tests passed. Actual live GPU visual quality not tested.
+
+Previous release notes and instructions:
+
+v0.17.5 — Bubble Beat
+Elimination MP3 playback skips 0.735 s of leading silence; original sample is retained. Clue MP3 and 45-second schedule unchanged. New original 132 BPM instrumental music, no lyrics; music briefly ducks on eliminations. Co-op elimination sound follows server-confirmed hits.
+
+PROP IMPOSTOR v0.17.4 — UNIFIED EDITION
+
+Solo: open index.html directly. Co-op: run Start-Coop.bat on the host (Node.js 22+); both players open the same server URL.
+
+Custom sounds: eliminate.mp3 plays when an impostor is eliminated. sound clue.mp3 plays every 45 seconds from a surviving impostor. Both MP3s are embedded in index.html for offline playback; no separate downloads or file requests are needed. Playback is spatial, and M toggles audio. The original MP3 files are also included in sounds/ for reference.
+
+PROP IMPOSTOR — v0.16.4 COOPERATIVE HUNT — VISUAL REFINEMENT
 ====================================
-A two-player extension of v0.14.1, retaining all nine rooms, the existing
-3D graphics, crossbow, and reference photo inspection controls.
+A visual update of v0.15, retaining solo mode, co-op, all nine rooms and photo
+inspection controls. Crossbow defaults to 75% of its old projected size.
+Choose Minimal (65%), Compact (75%), Medium (85%) or Original (100%)
+in the main menu. World camera and shot raycasts are unchanged.
+Both renderers have new static floor contact shading; hidden impostors do not
+contribute to that shading. Three.js additionally uses procedural indoor
+environment reflections and a 3072-pixel shadow map; offline WebGL uses
+2048-pixel shadows and revised lighting. Three.js still loads from CDN.
 
 QUICK START — TWO WINDOWS LAPTOPS ON THE SAME NETWORK
 1. Extract the entire ZIP onto the host's laptop. Do not run inside the ZIP.
@@ -60,7 +83,18 @@ one hour without activity.
 
 VERIFICATION
 Run `node test.js` in this folder for automated HTTP integration checks.
-Actual room generation/validation was checked for all nine environments.
-JavaScript syntax checks passed. A live browser playtest was blocked by the
-restricted test browser's local navigation policy; graphics, mouse input,
-and real network latency still need testing on your laptops.
+The v0.16.4 server integration test and JS syntax checks passed. Browser logic
+was tested with mocked WebGL calls across all nine room types (four photos
+per room), including weapon projection and contact map consistency. Native
+OpenGL ES compilation/linking of the three classic shader pairs passed.
+Actual live GPU rendering, Three.js shader integration and two-laptop play
+remain unverified in this environment. The local-network access requirements
+are unchanged from v0.15.
+
+V0.16.4: wall and ceiling impostors, dedicated inspection photos, world-space player legs/boots. Look down to see your legs; the weapon lowers automatically.
+
+ v0.17.1: Select No timer, 3, 5 or 10 minutes before launching. Co-op countdown starts once both hunters have sent their first position. The server enforces the deadline. Music and effects start after a click; M toggles sound.
+
+V0.17.3 — Sneaky Sounds: Eliminated impostors play a positional fart. Every 45 seconds a surviving impostor gives an audio-only clue, including unlimited hunts. In co-op clues start after both players enter and are shared. M mutes all sound.
+
+V0.17.6 — Aim Down Sights: Hold RMB to align the crossbow sight and zoom in. Release to return to hip fire. LMB fires in either mode. Photo inspection, F, loss of mouse capture and end of hunt reset ADS. Reference photos retain the normal field of view.

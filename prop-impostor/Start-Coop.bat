@@ -1,0 +1,12 @@
+@echo off
+cd /d "%~dp0"
+where node >nul 2>nul
+if errorlevel 1 (
+  echo Node.js 22 or newer is required. Install it from https://nodejs.org/ then run this file again.
+  pause
+  exit /b 1
+)
+echo Starting Prop Impostor Cooperative Hunt...
+echo Keep this window open while playing.
+node server.js
+pause
